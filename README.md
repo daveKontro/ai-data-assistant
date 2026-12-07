@@ -3,6 +3,11 @@
 ![Static Badge](https://img.shields.io/badge/npm->=v10-%23efede3?logo=npm&labelColor=%232b323f)
 
 # AI Data Assistant (ADA)
+
+<div style="margin-top:20px;">
+  <img src="./src/assets/logo.svg" width="180" height="180" alt="logo" />
+</div>
+
 This project is a guide to plugging an AI into your API, so your users can ask it questions in plain language.  
 
 Users don't need to know your schema or a query language. They ask a question, the AI writes and runs the query, then answers using the data it gets back.  
