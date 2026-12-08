@@ -179,4 +179,4 @@ this project keeps everything in the browser so the pattern is easy to follow, b
 - **consider your data:** whatever the tool returns is sent to the AI provider, so don't return anything you wouldn't share with them
 
 ## built with
-this project was created using [create-application-template-rs](https://github.com/daveKontro/create-application-template-rs); see its README for details on the build, testing, and linting setup  
+this project was created using [create-application-template-rs](https://www.npmjs.com/package/@epic-effx/create-application-template-rs); see its README for details on the build, testing, and linting setup  
