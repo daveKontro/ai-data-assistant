@@ -15,8 +15,8 @@ const App: FC = () => {
   return (
     <ApolloProvider client={client}>
       <ThemeProvider theme={theme}>
+        <GlobalStyles />
         <ErrorBoundary>
-          <GlobalStyles />
           <app.StyledContainer>
             <app.StyledHeader>
               <app.StyledTitle>AI Data Assistant (ADA)</app.StyledTitle>

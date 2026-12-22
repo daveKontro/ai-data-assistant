@@ -7,6 +7,8 @@ import {
   type RenderOptions,
 } from '@testing-library/react'
 import { Provider } from 'react-redux'
+import { ThemeProvider } from '@emotion/react'
+import theme from '../styles/theme'
 import {
   setupStore,
   type AppStore,
@@ -34,7 +36,9 @@ export const renderWithProviders = (
   }: PropsWithChildren) => {
     return (
       <Provider store={store}>
-        {children}
+        <ThemeProvider theme={theme}>
+          {children}
+        </ThemeProvider>
       </Provider>
     )
   }

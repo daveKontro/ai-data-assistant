@@ -6,31 +6,47 @@ import {
   ErrorBoundary as ReactErrorBoundary,
   getErrorMessage,
 } from 'react-error-boundary'
+import { StyledWrapper } from '../styles/ErrorBoundary.styled'
+import { useAppDispatch } from '../app/hooks'
+import {
+  clearQuestion,
+  clearResponse,
+} from '../features/prompt/promptSlice'
+
+// catches errors thrown while rendering its child 
+// components (including in their effects) and 
+// displays a fallback...does not catch errors in 
+// event handlers or async code
 
 const ErrorBoundary: FC<PropsWithChildren> = ({
   children,
 }) => {
+  const dispatch = useAppDispatch()
+
   return (
     <ReactErrorBoundary
-      fallbackRender={({
-        error,
-        // resetErrorBoundary,
-      }) => (
-        <div role={'alert'}>
+      onReset={() => {
+        dispatch(clearQuestion())
+        dispatch(clearResponse())
+      }}
+      fallbackRender={({ error, resetErrorBoundary }) => (
+        <StyledWrapper
+          role={'alert'}
+        >
           <p>Something went wrong:</p>
-          <pre>{getErrorMessage(error)}</pre>
-          {/* <button onClick={resetErrorBoundary}>Try again</button> */}
-        </div>
+          <pre>{getErrorMessage(error) ?? 'Unknown error'}</pre>
+          <button type={'button'} onClick={resetErrorBoundary}>
+            Try again
+          </button>
+        </StyledWrapper>
       )}
       onError={(error, info) => {
-        console.error({
-          err: `${error}`,
-          info,
-        })
+        console.error(
+          '[ErrorBoundary]',
+          error,
+          info.componentStack
+        )
       }}
-      // onReset={() => {
-      //   // reset any state that may have caused the error
-      // }}
     >
       {children}
     </ReactErrorBoundary>
